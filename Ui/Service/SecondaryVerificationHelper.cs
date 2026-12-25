@@ -37,7 +37,10 @@ namespace _1RM.Service
         {
             if (_isEnabled != null) return (bool)_isEnabled;
             var ret = await GetEnabled(_key);
-            _isEnabled = ret != false;
+            // "never configured" (null) means OFF, matching what Init() writes for new users.
+            // Previously null counted as ON, so existing installs that never touched the
+            // setting were asked for Windows credentials out of the blue.
+            _isEnabled = ret == true;
             return (bool)_isEnabled;
         }
 
@@ -46,6 +49,23 @@ namespace _1RM.Service
         {
             if (await GetEnabled() == false)
                 return true;
+
+            // If the current Windows account has no password at all, there is nothing to verify:
+            // LogonUser with an empty password either succeeds outright, or fails only because of
+            // ERROR_ACCOUNT_RESTRICTION (blank passwords limited to console logon) - both outcomes
+            // confirm a passwordless account, so don't trap such users in an unpassable prompt.
+            try
+            {
+                if (CredentialPrompt.LogonUser(CredentialPrompt.GetUserName(), "") == CredentialPrompt.LogonUserStatus.Success)
+                {
+                    _lastVerifyTime = DateTime.Now;
+                    return true;
+                }
+            }
+            catch (Exception)
+            {
+                // detection is best-effort; fall through to the interactive prompt
+            }
 
             //if ((DateTime.Now - _lastVerifyTime).TotalSeconds < 30)
             //    return true;
@@ -96,7 +116,8 @@ namespace _1RM.Service
                 if (returnUntilOkOrCancel == false)
                     break;
 
-                message = IoC.Translate("Verification failed. Please try again.");
+                message = IoC.Translate("Verification failed. Please try again.")
+                          + "\r\n" + IoC.Translate("If your Windows account has no password, leave the password box empty and click OK.");
             }
 
             MaskLayerController.HideMask();

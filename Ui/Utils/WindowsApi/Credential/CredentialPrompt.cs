@@ -309,11 +309,17 @@ namespace _1RM.Utils.WindowsApi.Credential
                 tokenHandle?.Dispose();
                 return LogonUserStatus.Success;
             }
-            //else
-            //{
-            //    int err = Marshal.GetLastWin32Error();
-            //    MessageBox.Show(err.ToString("X"));
-            //}
+
+            int err = Marshal.GetLastWin32Error();
+            // ERROR_ACCOUNT_RESTRICTION (1327): the typical trigger here is the policy
+            // "Accounts: Limit local account use of blank passwords to console logon only".
+            // When the user submits an EMPTY password and the logon is rejected with this
+            // restriction, the account simply has no password set - there is no secret left
+            // to verify. Accept it, otherwise such users can never pass the verification.
+            if (err == 1327 /* ERROR_ACCOUNT_RESTRICTION */ && string.IsNullOrEmpty(userPassword))
+            {
+                return LogonUserStatus.Success;
+            }
             return LogonUserStatus.Failed;
         }
 

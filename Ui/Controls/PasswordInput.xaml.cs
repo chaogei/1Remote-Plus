@@ -68,13 +68,23 @@ namespace _1RM.Controls
                 {
                     Execute.OnUIThreadSync(() =>
                     {
+                        if (sender is not CheckBox cb)
+                            return;
 
-                        if (b != true)
+                        if (b != true || cb.IsChecked != true)
                         {
-                            if (sender is CheckBox cb)
-                                cb.IsChecked = false;
+                            // verification failed/cancelled, or the user already re-locked the
+                            // box while the credential prompt was open - stay masked.
+                            cb.IsChecked = false;
                             return;
                         }
+
+                        // resync right before revealing: both boxes are stacked over each other,
+                        // so any drift shows as plaintext mixed with bullets.
+                        PlainTextBox.TextChanged -= PlainTextBoxOnPlainTextBoxChanged;
+                        PlainTextBox.Text = CipherTextBox.Password;
+                        PlainTextBox.TextChanged += PlainTextBoxOnPlainTextBoxChanged;
+
                         PlainTextBox.Visibility = Visibility.Visible;
                         PlainTextBox.Focus();
                         PlainTextBox.CaretIndex = PlainTextBox.Text.Length;
@@ -89,6 +99,13 @@ namespace _1RM.Controls
         }
         private void ToggleButton_Unchecked(object sender, RoutedEventArgs e)
         {
+            // make sure the masked box carries whatever was typed while revealed
+            if (CipherTextBox.Password != PlainTextBox.Text)
+            {
+                CipherTextBox.PasswordChanged -= PasswordBox_PasswordChanged;
+                CipherTextBox.Password = PlainTextBox.Text;
+                CipherTextBox.PasswordChanged += PasswordBox_PasswordChanged;
+            }
             CipherTextBox.Focus();
             SetSelection(CipherTextBox, CipherTextBox.Password.Length);
             PlainTextBox.Visibility = Visibility.Hidden;

@@ -294,6 +294,7 @@
     <s:String x:Key="Enter your credentials">Enter your credentials</s:String>
     <s:String x:Key="Before proceeding with sensitive operations, we need to make sure it is you.">Before proceeding with sensitive operations, we need to make sure it is you.</s:String>
     <s:String x:Key="Verification failed. Please try again.">Verification failed. Please try again.</s:String>
+    <s:String x:Key="If your Windows account has no password, leave the password box empty and click OK.">If your Windows account has no password, leave the password box empty and click OK.</s:String>
     <s:String x:Key="Security">Security</s:String>
     <s:String x:Key="Windows credentials verification is required to view passwords">Windows credentials verification is required to view passwords</s:String>
     <s:String x:Key="Not existed">Not existed</s:String>

@@ -294,6 +294,7 @@
     <s:String x:Key="Enter your credentials">输入凭据</s:String>
     <s:String x:Key="Before proceeding with sensitive operations, we need to make sure it is you.">在进行敏感操作之前，我们需要确认是您本人。</s:String>
     <s:String x:Key="Verification failed. Please try again.">验证失败，请重试。</s:String>
+    <s:String x:Key="If your Windows account has no password, leave the password box empty and click OK.">如果你的 Windows 账户没有设置密码，请将密码框留空并点击"确定"。</s:String>
     <s:String x:Key="Security">安全设置</s:String>
     <s:String x:Key="Windows credentials verification is required to view passwords">查看密码前要求验证Windows凭据</s:String>
     <s:String x:Key="Not existed">不存在</s:String>
