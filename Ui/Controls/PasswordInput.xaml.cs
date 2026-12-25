@@ -25,7 +25,11 @@ namespace _1RM.Controls
 
         public new void Focus()
         {
-            CipherTextBox.Focus();
+            // only the visible box can take focus - a collapsed element silently ignores it
+            if (PlainTextBox.Visibility == Visibility.Visible)
+                PlainTextBox.Focus();
+            else
+                CipherTextBox.Focus();
         }
 
         private static void OnServerDataChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -85,6 +89,10 @@ namespace _1RM.Controls
                         PlainTextBox.Text = CipherTextBox.Password;
                         PlainTextBox.TextChanged += PlainTextBoxOnPlainTextBoxChanged;
 
+                        // the glass theme fills inputs with a 95%-transparent brush, so an opaque
+                        // overlap is impossible - pull the cipher box out of the tree entirely
+                        // instead of painting over it.
+                        CipherTextBox.Visibility = Visibility.Collapsed;
                         PlainTextBox.Visibility = Visibility.Visible;
                         PlainTextBox.Focus();
                         PlainTextBox.CaretIndex = PlainTextBox.Text.Length;
@@ -106,9 +114,10 @@ namespace _1RM.Controls
                 CipherTextBox.Password = PlainTextBox.Text;
                 CipherTextBox.PasswordChanged += PasswordBox_PasswordChanged;
             }
+            CipherTextBox.Visibility = Visibility.Visible;
             CipherTextBox.Focus();
             SetSelection(CipherTextBox, CipherTextBox.Password.Length);
-            PlainTextBox.Visibility = Visibility.Hidden;
+            PlainTextBox.Visibility = Visibility.Collapsed;
         }
 
 
