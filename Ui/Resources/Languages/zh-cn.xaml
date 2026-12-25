@@ -295,6 +295,12 @@
     <s:String x:Key="Before proceeding with sensitive operations, we need to make sure it is you.">在进行敏感操作之前，我们需要确认是您本人。</s:String>
     <s:String x:Key="Verification failed. Please try again.">验证失败，请重试。</s:String>
     <s:String x:Key="If your Windows account has no password, leave the password box empty and click OK.">如果你的 Windows 账户没有设置密码，请将密码框留空并点击"确定"。</s:String>
+    <s:String x:Key="Download and install the new version now? The app will close, update itself, and restart automatically. Any open sessions will be disconnected.">立即下载并安装新版本吗？应用将关闭、自动完成更新并重启，所有已打开的会话会断开。</s:String>
+    <s:String x:Key="Downloading the update package...">正在下载更新包……</s:String>
+    <s:String x:Key="Preparing the update...">正在准备更新……</s:String>
+    <s:String x:Key="Update prepared. The app is restarting...">更新已就绪，应用正在重启……</s:String>
+    <s:String x:Key="The update could not be downloaded or prepared. Open the release page in your browser instead?">无法下载或准备更新。改为在浏览器中打开发布页面吗？</s:String>
+    <s:String x:Key="No write permission for the installation folder. Open the release page in your browser instead?">没有安装目录的写入权限。改为在浏览器中打开发布页面吗？</s:String>
     <s:String x:Key="Security">安全设置</s:String>
     <s:String x:Key="Windows credentials verification is required to view passwords">查看密码前要求验证Windows凭据</s:String>
     <s:String x:Key="Not existed">不存在</s:String>

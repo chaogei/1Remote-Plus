@@ -178,7 +178,7 @@ namespace _1RM.View
         {
             get
             {
-                return _cmdUpdate ??= new RelayCommand((o) =>
+                return _cmdUpdate ??= new RelayCommand(async (o) =>
                 {
                     if (IsBreakingNewVersion)
                     {
@@ -191,7 +191,7 @@ namespace _1RM.View
 #if FOR_MICROSOFT_STORE_ONLY
                         HyperlinkHelper.OpenUriBySystem("ms-windows-store://review/?productid=9PNMNF92JNFP");
 #else
-                        HyperlinkHelper.OpenUriBySystem(NewVersionUrl);
+                        await SelfUpdateService.RunUpdateFlowAsync(NewVersion, NewVersionUrl);
 #endif
                     }
                 });

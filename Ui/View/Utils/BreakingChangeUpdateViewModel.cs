@@ -28,12 +28,13 @@ namespace _1RM.View.Utils
         {
             get
             {
-                return _cmdUpdate ??= new RelayCommand((o) =>
+                return _cmdUpdate ??= new RelayCommand(async (o) =>
                 {
+                    this.RequestClose(true);
 #if FOR_MICROSOFT_STORE_ONLY
                         HyperlinkHelper.OpenUriBySystem("ms-windows-store://review/?productid=9PNMNF92JNFP");
 #else
-                    HyperlinkHelper.OpenUriBySystem(AboutPageViewModel.NewVersionUrl);
+                    await SelfUpdateService.RunUpdateFlowAsync(AboutPageViewModel.NewVersion, AboutPageViewModel.NewVersionUrl);
 #endif
                 });
             }

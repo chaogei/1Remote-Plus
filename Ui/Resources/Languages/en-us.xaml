@@ -295,6 +295,12 @@
     <s:String x:Key="Before proceeding with sensitive operations, we need to make sure it is you.">Before proceeding with sensitive operations, we need to make sure it is you.</s:String>
     <s:String x:Key="Verification failed. Please try again.">Verification failed. Please try again.</s:String>
     <s:String x:Key="If your Windows account has no password, leave the password box empty and click OK.">If your Windows account has no password, leave the password box empty and click OK.</s:String>
+    <s:String x:Key="Download and install the new version now? The app will close, update itself, and restart automatically. Any open sessions will be disconnected.">Download and install the new version now? The app will close, update itself, and restart automatically. Any open sessions will be disconnected.</s:String>
+    <s:String x:Key="Downloading the update package...">Downloading the update package...</s:String>
+    <s:String x:Key="Preparing the update...">Preparing the update...</s:String>
+    <s:String x:Key="Update prepared. The app is restarting...">Update prepared. The app is restarting...</s:String>
+    <s:String x:Key="The update could not be downloaded or prepared. Open the release page in your browser instead?">The update could not be downloaded or prepared. Open the release page in your browser instead?</s:String>
+    <s:String x:Key="No write permission for the installation folder. Open the release page in your browser instead?">No write permission for the installation folder. Open the release page in your browser instead?</s:String>
     <s:String x:Key="Security">Security</s:String>
     <s:String x:Key="Windows credentials verification is required to view passwords">Windows credentials verification is required to view passwords</s:String>
     <s:String x:Key="Not existed">Not existed</s:String>
